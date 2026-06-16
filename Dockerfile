@@ -2,7 +2,7 @@
 FROM python:3.14-slim
 
 
-# Python logs ko buffer nahi karega
+# Prevent Python from buffering stdout and stderr (for real-time logging)
 ENV PYTHONUNBUFFERED=1
 
 # MySQL client build dependencies
@@ -12,11 +12,11 @@ RUN apt-get update && apt-get install -y \
     default-libmysqlclient-dev \
     && rm -rf /var/lib/apt/lists/*
 
-# Container ke andar project folder
+# Set the working directory inside the container
 WORKDIR /app
 
 
-# Dependencies copy
+# Copy dependencies configuration
 COPY requirements.txt .
 
 
@@ -26,16 +26,18 @@ RUN pip install --upgrade pip && \
 
 
 
-# Project source copy
+# Copy the rest of the project source code
 COPY . .
 
 
 # Django port
 EXPOSE 8000
 
-
+# Copy the entrypoint script into the container
 COPY entrypoint.sh .
 
+# Grant execute permissions to the entrypoint script
 RUN chmod +x entrypoint.sh
 
+# Run the entrypoint script to start the application
 CMD ["./entrypoint.sh"]
