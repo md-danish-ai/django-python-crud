@@ -1,0 +1,7 @@
+.env
+.DS_Store
+venv/
+__pycache__/
+*.pyc
+db.sqlite3
+django_learning_overview.md

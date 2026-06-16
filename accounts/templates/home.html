@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2>Home Page</h2>
+  <p class="subtitle">Registered Users</p>
+
+  <ul class="user-list">
+    {% for user in users %}
+      <li>👤 {{ user }}</li>
+    {% empty %}
+      <li>No users found.</li>
+    {% endfor %}
+  </ul>
+
+  {% if is_logged_in %}
+    <p class="status-tag">✅ <span>You are logged in</span></p>
+  {% else %}
+    <p class="status-tag">❌ <span>Please <a href="{% url 'login' %}" class="link">login</a></span></p>
+  {% endif %}
+</div>
+{% endblock %}

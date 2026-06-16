@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2>User Dashboard</h2>
+  <p class="subtitle">Welcome back, {{ user.username }}!</p>
+
+  <div class="stats">
+    <div class="stat-box">
+      <div class="num">{{ user.role|default:"User" }}</div>
+      <div class="lbl">Role</div>
+    </div>
+  </div>
+
+  <p style="color:var(--muted); font-size:0.9rem; margin-bottom:1.5rem;">✅ You are logged in successfully.</p>
+
+  <a href="{% url 'logout' %}" class="btn btn-outline">Logout</a>
+</div>
+{% endblock %}
