@@ -1,6 +1,26 @@
+# Python cache files
 venv/
 __pycache__/
 *.pyc
+*.pyo
+*.pyd
+
+# Git
 .git/
 .gitignore
+
+# Environment files
 .env
+.env.example
+
+# SQLite database (production me MySQL use hoga)
+db.sqlite3
+
+# Documentation (container me zaroorat nahi)
+*.md
+
+# Static files (production me nginx serve karta hai)
+static/
+
+# OS files
+.DS_Store

@@ -1,43 +1,51 @@
-# Base Python Image
-FROM python:3.14-slim
+# ─────────────────────────────────────────────────
+# Stage 1: Builder — compile heavy dependencies
+# gcc aur build tools sirf yahan use honge
+# ─────────────────────────────────────────────────
+FROM python:3.14-slim AS builder
 
-
-# Prevent Python from buffering stdout and stderr (for real-time logging)
-ENV PYTHONUNBUFFERED=1
-
-# MySQL client build dependencies
+# Build-time dependencies (mysql compile karne ke liye)
 RUN apt-get update && apt-get install -y \
     gcc \
     pkg-config \
     default-libmysqlclient-dev \
     && rm -rf /var/lib/apt/lists/*
 
-# Set the working directory inside the container
 WORKDIR /app
 
-
-# Copy dependencies configuration
+# Requirements copy karo aur /install prefix me install karo
 COPY requirements.txt .
+RUN pip install --no-cache-dir --prefix=/install -r requirements.txt
 
 
-# Install Python packages
-RUN pip install --upgrade pip && \
-    pip install --no-cache-dir -r requirements.txt
+# ─────────────────────────────────────────────────
+# Stage 2: Final — clean image, no build tools
+# Sirf compiled packages aur source code copy karenge
+# ─────────────────────────────────────────────────
+FROM python:3.14-slim
 
+# Prevent Python from buffering stdout/stderr (real-time logs)
+ENV PYTHONUNBUFFERED=1
 
+# Sirf runtime library chahiye (gcc nahi!)
+RUN apt-get update && apt-get install -y \
+    default-libmysqlclient-dev \
+    && rm -rf /var/lib/apt/lists/*
 
-# Copy the rest of the project source code
+# Stage 1 se compiled Python packages copy karo
+COPY --from=builder /install /usr/local
+
+# Working directory set karo
+WORKDIR /app
+
+# Source code copy karo (.dockerignore unwanted files skip karega)
 COPY . .
 
-
-# Django port
-EXPOSE 8000
-
-# Copy the entrypoint script into the container
-COPY entrypoint.sh .
-
-# Grant execute permissions to the entrypoint script
+# Entrypoint script ko executable banao
 RUN chmod +x entrypoint.sh
 
-# Run the entrypoint script to start the application
+# Django port expose karo
+EXPOSE 8000
+
+# App start karo
 CMD ["./entrypoint.sh"]
