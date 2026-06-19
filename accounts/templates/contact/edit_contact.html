@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/contact.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="card">
+  <h2>Contact Message Detail</h2>
+  <hr class="divider">
+  
+  <p><strong>Date:</strong> {{ contact_msg.created_at|date:"M d, Y, h:i a" }}</p>
+  <p><strong>Name:</strong> {{ contact_msg.name }}</p>
+  <p><strong>Email:</strong> <a href="mailto:{{ contact_msg.email }}" class="email-link">{{ contact_msg.email }}</a></p>
+  
+  <div class="msg-group">
+    <label class="msg-label">Message:</label>
+    <div class="msg-box">{{ contact_msg.message }}</div>
+  </div>
+
+  {% if contact_msg.file %}
+  <p><strong>Attachment:</strong> <a href="{{ contact_msg.file.url }}" target="_blank">Download/View File</a></p>
+  {% endif %}
+
+  <form method="POST">
+    {% csrf_token %}
+    <div class="checkbox-group">
+      <input type="checkbox" id="is_resolved" name="is_resolved" {% if contact_msg.is_resolved %}checked{% endif %} class="auto-checkbox">
+      <label for="is_resolved" class="checkbox-label">Mark as Resolved</label>
+    </div>
+
+    <div class="action-buttons">
+      <button type="submit" class="btn">Update Status</button>
+      <a href="{% url 'contact' %}" class="btn btn-outline">Back</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

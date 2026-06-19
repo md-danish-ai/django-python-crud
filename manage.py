@@ -3,6 +3,10 @@
 import os
 import sys
 
+# PyMySQL ko MySQLdb ki jagah use karo (MySQL 8.4 caching_sha2_password support ke liye)
+import pymysql
+pymysql.install_as_MySQLdb()
+
 
 def main():
     """Run administrative tasks."""

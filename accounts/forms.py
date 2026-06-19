@@ -1,5 +1,5 @@
 from django import forms
-from .models import User
+from .models import User, Contact
 
 
 class RegisterForm(forms.ModelForm):
@@ -56,3 +56,12 @@ class UpdateUserForm(forms.ModelForm):
             "email",
             "role",
         ]
+
+
+class ContactForm(forms.ModelForm):
+    class Meta:
+        model = Contact
+        fields = ['name', 'email', 'message', 'file']
+        widgets = {
+            'message': forms.Textarea(attrs={'rows': 4}),
+        }

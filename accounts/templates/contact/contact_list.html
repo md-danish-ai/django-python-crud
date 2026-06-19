@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/contact.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="card card-wide">
+  <div class="list-header">
+    <div>
+      <h2 class="list-title">Manage Contacts</h2>
+      <p class="subtitle list-subtitle">Total Contact Messages: {{ total_contacts }}</p>
+    </div>
+    <div>
+      <a href="{% url 'contact_create' %}" class="btn">+ Add Contact</a>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Message Preview</th>
+          <th>Attachment</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for contact in contacts %}
+        <tr>
+          <td>{{ contact.id }}</td>
+          <td>{{ contact.name }}</td>
+          <td>{{ contact.email }}</td>
+          <td>{{ contact.message|truncatechars:30 }}</td>
+          <td>
+            {% if contact.file %}
+              <a href="{{ contact.file.url }}" target="_blank">
+                <img src="{{ contact.file.url }}" alt="Attachment Preview" style="width: 50px; height: 50px; object-fit: cover; border-radius: 4px; border: 1px solid #ccc; display: block;">
+              </a>
+            {% else %}
+              <span style="color: #999; font-size: 12px;">N/A</span>
+            {% endif %}
+          </td>
+          <td>
+            {% if contact.is_resolved %}
+              <span class="badge badge-admin">Resolved</span>
+            {% else %}
+              <span class="badge badge-user">Pending</span>
+            {% endif %}
+          </td>
+          <td>
+            <div class="action-btns">
+              <a href="{% url 'edit_contact_status' contact.id %}" class="btn btn-sm btn-edit">✏️ View/Edit</a>
+              <a href="{% url 'delete_contact' contact.id %}" class="btn btn-sm btn-delete" onclick="return confirm('Delete this contact message?');">🗑️ Delete</a>
+            </div>
+          </td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="7" class="empty-table-cell">
+            No contact messages found.
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Pagination -->
+  {% if contacts.has_other_pages %}
+  <div class="pagination">
+    {% if contacts.has_previous %}
+      <a href="?page={{ contacts.previous_page_number }}" class="page-btn">← Previous</a>
+    {% else %}
+      <span class="page-btn page-disabled">← Previous</span>
+    {% endif %}
+
+    <span class="page-info">Page {{ contacts.number }} of {{ contacts.paginator.num_pages }}</span>
+
+    {% if contacts.has_next %}
+      <a href="?page={{ contacts.next_page_number }}" class="page-btn">Next →</a>
+    {% else %}
+      <span class="page-btn page-disabled">Next →</span>
+    {% endif %}
+  </div>
+  {% endif %}
+
+</div>
+{% endblock %}

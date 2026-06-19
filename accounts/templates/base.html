@@ -8,13 +8,24 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{% static 'css/style.css' %}?v=2">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}?v=3">
+  {% block extra_css %}{% endblock %}
 </head>
 <body>
 
 <header>
-  <h1>🔐 Django Auth</h1>
-  <nav>
+  <div class="header-logo">
+    <h1>🔐 Django Auth</h1>
+  </div>
+  
+  <nav class="header-center">
+    {% if user.is_authenticated %}
+      <a href="{% url 'admin_dashboard' %}">Dashboard</a>
+      <a href="{% url 'contact' %}">Contact</a>
+    {% endif %}
+  </nav>
+
+  <nav class="header-right">
     {% if user.is_authenticated %}
       <span class="welcome">👤 {{ user.username }}</span>
       <a href="{% url 'logout' %}" class="btn btn-sm btn-outline">Logout</a>

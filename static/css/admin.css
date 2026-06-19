@@ -1,0 +1,33 @@
+/* CSS for Admin/User Management Module */
+
+/* dashboard */
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+.dashboard-title {
+    margin-bottom: 0.2rem;
+}
+.dashboard-subtitle {
+    margin: 0;
+}
+.empty-users-cell {
+    text-align: center;
+    color: var(--muted);
+    padding: 1.5rem;
+}
+
+/* edit_user */
+.accent-text {
+    color: var(--accent, #a688fa);
+}
+
+/* delete_confirm */
+.flex-form {
+    flex: 1;
+}
+.full-width-btn {
+    width: 100%;
+}

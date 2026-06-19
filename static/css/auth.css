@@ -1,0 +1,8 @@
+/* CSS for Authentication Pages (Login & Register) */
+
+.auth-footer-text {
+    text-align: center;
+    margin-top: 1.2rem;
+    font-size: 0.875rem;
+    color: var(--muted);
+}

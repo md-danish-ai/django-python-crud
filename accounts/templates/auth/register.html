@@ -1,4 +1,10 @@
 {% extends "base.html" %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/auth.css' %}">
+{% endblock %}
+
 {% block content %}
 <div class="card">
     <h2>Create Account</h2>
@@ -10,7 +16,7 @@
         <button type="submit" class="btn">Register</button>
     </form>
 
-    <p style="text-align:center; margin-top:1.2rem; font-size:0.875rem; color:var(--muted)">
+    <p class="auth-footer-text">
         Already have an account? <a href="{% url 'login' %}" class="link">Login</a>
     </p>
 </div>
