@@ -14,7 +14,7 @@ def register(request):
         form = RegisterForm(request.POST)
         if form.is_valid():
             user = form.save(commit=False)
-            # Password hash hoga
+            # Hash the password
             user.set_password(
                 form.cleaned_data["password"]
             )
@@ -33,7 +33,7 @@ def register(request):
 
 def user_login(request):
 
-    # if user already loggedin
+    # If user already logged in
     if request.user.is_authenticated:
         if request.user.role == "ADMIN":
             return redirect("admin_dashboard")
@@ -49,15 +49,15 @@ def user_login(request):
             password=password
         )
         if user is not None:
-            # Session create
+            # Create session
             login(request, user)
             print("Username:", user.username)
             print("Role:", user.role)
-            # Role based redirect
+            # Role-based redirect
             if user.role == "ADMIN":
                 return redirect("admin_dashboard")
             return redirect("dashboard")
-        # Invalid credentials — save username for UX
+        # Invalid credentials - save username for UX
         messages.error(request, "❌ Invalid username or password")
         request.session["login_username"] = username
         return redirect("login")
@@ -147,7 +147,7 @@ def edit_user(request, user_id):
 @admin_required
 def delete_user(request, user_id):
     user = User.objects.get(id=user_id)
-    # Admin dont allow to self delete
+    # Admin is not allowed to self-delete
     if user == request.user:
         messages.error(request, "❌ You cannot delete your own account.")
         return redirect("admin_dashboard")
